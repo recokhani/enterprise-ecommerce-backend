@@ -1,9 +1,13 @@
 using ECommerce.Domain.Common.Interfaces;
 using ECommerce.Domain.Common.Models;
 using ECommerce.Domain.Entities;
+using ECommerce.Domain.Enums;
 using ECommerce.Domain.ValueObject;
 using MediatR;
-
+/*builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.SuppressModelStateInvalidFilter = true;
+});*/
 namespace ECommerce.Application.Products.Commands.CreateProduct;
 
 public record CreateProductCommand(string Name, string Description, decimal Price, string Currency, int Stock, string Sku): IRequest<Guid>;
